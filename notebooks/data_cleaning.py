@@ -5,17 +5,14 @@ import re
 import os
 
 # csv file with job listings
-
-NUMBER_OF_ROWS = 20
-
 file_dir = os.path.dirname(os.path.abspath(__file__))
 file_path = os.path.join(file_dir, "..", "data", "Jobs_NYC_Postings_20260608.csv")
 embed_input_path = os.path.join(file_dir, "..", "data", "embedding_input.csv")
 
-df = pd.read_csv(file_path, nrows=NUMBER_OF_ROWS)
+df = pd.read_csv(file_path)
 
 #removes duplicates
-df_cleaned = df.drop_duplicates()
+df_cleaned = df.drop_duplicates(subset=["Business Title", "Career Level"]).reset_index(drop=True)
 
 #full cleaning pipeline for job description column
 def irrelevant_section_cutting(job_description):
@@ -39,7 +36,7 @@ def irrelevant_section_cutting(job_description):
     current_cutoff_point = len(lowercased_text)
 
     #don't allow the cutoff point to go below this character count
-    forbidden_cutoff_len = 10
+    forbidden_cutoff_len = 540
 
     #loops through all the phrases in case one is detected
     for header in non_job_description_headers:

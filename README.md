@@ -111,3 +111,23 @@ Cite relevant papers, articles, or resources that supported your project.
 ## 🙏 **Acknowledgements** (Optional but encouraged)
 
 Thank your Challenge Advisor, host company representatives, TA, and others who supported your project.
+
+---
+
+## 🌐 **Website (JavaScript)**
+
+The interactive map lives in `web/` as a static site: `index.html`, `styles.css` and `app.js`, using Plotly.js. It's a JavaScript version of `notebooks/UMAP.py`.
+
+**Run it locally**
+```bash
+cd web
+python3 -m http.server 8000   # then open http://localhost:8000
+```
+(Opening `index.html` directly won't work, because the browser blocks loading the JSON data from a file.)
+
+**Update the data** after re-running the pipeline (`data_cleaning.py` → `embedding.py` → `UMAP.py` → `edges.py`):
+```bash
+python scripts/export_web_data.py   # rewrites web/data/career_map.json
+```
+
+**Deploy on Vercel:** import the repo, set **Root Directory** to `web` and **Framework Preset** to *Other*, then leave the build command empty. Every push to `main` redeploys.

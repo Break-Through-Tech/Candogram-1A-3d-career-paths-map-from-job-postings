@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Explore how NYC government jobs connect from student to executive, mapped from DCAS job postings.">
+    <meta name="theme-color" content="#f6f7f4">
+    <title>Career Paths Map · Candogram × AI Studio</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#map-section">Skip to the map</a>
+
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Career Paths Map home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>Career Paths Map</span>
+      </a>
+      <nav class="topnav" aria-label="Page sections">
+        <a href="#map-section">Map</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#about">About</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="intro">
+        <p class="eyebrow">Candogram <span>×</span> AI Studio <span>·</span> Fall 2026</p>
+        <h1>Mapping career paths in NYC government</h1>
+        <p class="intro-copy">
+          Pick any job to see where it can lead next and which roles lead into it, built from
+          <strong id="job-count">current</strong> City of New York job postings.
+        </p>
+      </section>
+
+      <section id="map-section" class="map-section" aria-label="Career map">
+        <div class="toolbar" role="group" aria-label="Map controls">
+          <div class="control control-search">
+            <label for="search">Search a job</label>
+            <div class="combo">
+              <input id="search" type="search" placeholder="Type a job title, e.g. analyst" autocomplete="off"
+                     role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+              <ul id="search-results" class="combo-list" role="listbox" hidden></ul>
+            </div>
+          </div>
+
+          <div class="control">
+            <span class="control-label" id="direction-label">Show connections</span>
+            <div class="segmented" role="radiogroup" aria-labelledby="direction-label" data-name="direction">
+              <button type="button" role="radio" data-value="both" aria-checked="true">Both</button>
+              <button type="button" role="radio" data-value="up" aria-checked="false">Up</button>
+              <button type="button" role="radio" data-value="down" aria-checked="false">Down</button>
+            </div>
+          </div>
+
+          <div class="control control-range">
+            <label for="k">Connections per direction <output id="k-out">3</output></label>
+            <input id="k" type="range" min="1" max="10" step="1" value="3">
+          </div>
+
+          <div class="control">
+            <span class="control-label" id="view-label">View</span>
+            <div class="segmented" role="radiogroup" aria-labelledby="view-label" data-name="view">
+              <button type="button" role="radio" data-value="3d" aria-checked="true">3D</button>
+              <button type="button" role="radio" data-value="side" aria-checked="false">Side</button>
+              <button type="button" role="radio" data-value="top" aria-checked="false">Top</button>
+            </div>
+          </div>
+
+          <button id="reset" class="btn" type="button">Reset</button>
+        </div>
+
+        <div class="toolbar toolbar-secondary">
+          <div class="control">
+            <span class="control-label" id="levels-label">Career levels</span>
+            <div id="level-chips" class="chips" role="group" aria-labelledby="levels-label"></div>
+          </div>
+          <div class="control">
+            <span class="control-label">Options</span>
+            <div class="checks">
+              <label><input id="opt-labels" type="checkbox" checked> Labels</label>
+              <label><input id="opt-ghost" type="checkbox"> Faded background dots</label>
+            </div>
+          </div>
+          <div class="control control-range">
+            <label for="dot-size">Dot size <output id="dot-size-out">5</output></label>
+            <input id="dot-size" type="range" min="2" max="12" step="1" value="5">
+          </div>
+        </div>
+
+        <div class="map-layout">
+          <div class="map-frame">
+            <div id="map" class="map" aria-label="3D career map. Use the search box or the panel to select jobs."></div>
+            <div id="map-status" class="map-status" role="status">Loading the career map…</div>
+            <p class="map-hint">Drag to rotate · scroll to zoom · right-drag to pan · <kbd>Esc</kbd> to reset</p>
+          </div>
+          <aside id="panel" class="panel" aria-live="polite"></aside>
+        </div>
+      </section>
+
+      <section id="how-it-works" class="info">
+        <h2>How it works</h2>
+        <div class="cards">
+          <article class="card">
+            <h3>Height is career level</h3>
+            <p>Each dot is a job posting. Jobs are stacked by level, from Student at the bottom to Executive at the top. Use the <em>Side</em> view to see the ladder.</p>
+          </article>
+          <article class="card">
+            <h3>Close dots do similar work</h3>
+            <p>Job descriptions were turned into sentence embeddings and projected with UMAP, so jobs near each other on the floor plan have similar descriptions. The <em>Top</em> view shows this map.</p>
+          </article>
+          <article class="card">
+            <h3>Lines are possible next steps</h3>
+            <p>Each job links to its nearest neighbours one level up and one level down (k-nearest neighbours). Solid lines step up; dashed lines show roles that lead into the selected job.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="about" class="info">
+        <h2>About the project</h2>
+        <div class="about">
+          <p>Built for <strong>Candogram</strong> as part of the Break Through Tech AI Studio, Fall 2026. The data comes from current job postings on the City of New York’s official jobs site, provided by the Department of Citywide Administrative Services (DCAS). Postings were cleaned, de-duplicated by title and career level, embedded and mapped.</p>
+          <p class="team"><span>Team</span> Gabriel Chambers · Ngoc Tran · Pedrocia De-Sosoo · Robert Johnson · Sarah Yang</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      <span>Candogram <span>×</span> AI Studio</span>
+      <span>Fall 2026</span>
+    </footer>
+
+    <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
