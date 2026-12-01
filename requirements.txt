@@ -1,5 +1,8 @@
 sentence-transformers~=6.1.0
 pandas~=3.0.5
+numpy>=1.26.0
 cleantext~=1.1.4
 umap-learn
 dash
+plotly
+scikit-learn~=1.6.1
