@@ -33,8 +33,6 @@
 
 ## 🏗️ **Project Overview**
 
-**Describe:**
-
 This project is an AI Studio challenge project in partnership with **Candogram** and Break Through Tech.
 
 The job market is abstract. There are millions of job postings each one for a single job. The job descriptions comprise much of the work people do in companies. This includes different levels of seniority and experience. Work tasks build from entry level to senior and
