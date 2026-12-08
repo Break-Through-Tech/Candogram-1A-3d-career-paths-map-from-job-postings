@@ -12,8 +12,6 @@
 
 ## 🎯 **Project Highlights**
 
-**Example:**
-
 - Developed a machine learning model using `[model type/technique]` to address `[challenge project task]`.
 - Achieved `[key metric or result]`, demonstrating `[value or impact]` for `[host company]`.
 - Generated actionable insights to inform business decisions at `[host company or stakeholders]`.
@@ -37,9 +35,12 @@
 
 **Describe:**
 
-- How this project is connected to the Break Through Tech AI Program
-- Your AI Studio host company and the project objective and scope
-- The real-world significance of the problem and the potential impact of your work
+This project is an AI Studio challenge project in partnership with **Candogram** and Break Through Tech.
+
+The job market is abstract. There are millions of job postings each one for a single job. The job descriptions comprise much of the work people do in companies. This includes different levels of seniority and experience. Work tasks build from entry level to senior and
+executive.
+
+The project results in a UMAP visualization showing clustered jobs at different levels of experience. Jobs that are related to each other but on different levels of experience are connect with a line allowing a student to explore career paths. It gives users an interactive way to compare similar and progressing roles across different experience levels and make informed decisions about their intended career.
 
 ---
 
@@ -51,10 +52,6 @@
 * Data exploration and preprocessing approaches
 * Insights from your Exploratory Data Analysis (EDA)
 * Challenges and assumptions when working with the dataset(s)
-
-**Potential visualizations to include:**
-
-* Plots, charts, heatmaps, feature visualizations, sample dataset images
 
 ---
 
@@ -85,11 +82,7 @@
 
 ## 🚀 **Next Steps**
 
-**You might consider addressing the following (as applicable):**
-
-* What are some of the limitations of your model?
-* What would you do differently with more time/resources?
-* What additional datasets or techniques would you explore?
+* Limited to New York Job Postings -> Include open job postings nationwide
 
 ---
 
@@ -110,7 +103,7 @@ Cite relevant papers, articles, or resources that supported your project.
 
 ## 🙏 **Acknowledgements** (Optional but encouraged)
 
-Thank your Challenge Advisor, host company representatives, TA, and others who supported your project.
+Thank you to Henning Seip (Challenge Advisor and Founder of Candogram), Nagalakshmi Pulivarthi (AI Studio Coach), Break Through Tech AI, and our fellow team members!
 
 ---
 
