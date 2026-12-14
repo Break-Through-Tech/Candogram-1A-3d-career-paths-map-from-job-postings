@@ -19,39 +19,61 @@
 
 ---
 
-## 👩🏽‍💻 **Setup and Installation**
+## Setup and Installation
 
-**1. Clone the repository**
+### 1. Clone the Repository
 ```bash
-git clone https://github.com/<your-org-or-username>/<repo-name>.git
-cd <repo-name>
+git clone https://github.com/Break-Through-Tech/Candogram-1A-3d-career-paths-map-from-job-postings.git
+cd Candogram-1A-3d-career-paths-map-from-job-postings
 ```
 
-**2. Set up the environment** (Python 3.10–3.12)
+### 2. Set Up the Environment (Python 3.10–3.12)
+
+macOS / Linux:
 ```bash
-python -m venv .venv
-source .venv/bin/activate      # Windows: .venv\Scripts\Activate.ps1
+python3 -m venv .venv
+source .venv/bin/activate
+```
+Windows (PowerShell):
+```powershell
+py -m venv .venv
+.venv\Scripts\Activate.ps1
 ```
 
-**3. Install dependencies**
+### 3. Install Dependencies
 ```bash
+python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-**4. Get the dataset**
-Download the CSV from [NYC Open Data: Jobs NYC Postings](https://data.cityofnewyork.us/d/kpav-sd4t) (Export → CSV) and save it as `data/Jobs_NYC_Postings_20260608.csv`.
+This installs `pandas`, `numpy`, `scikit-learn`, `clean-text`, `sentence-transformers`, `umap-learn`, `plotly`, and `dash`. The first install may take a few minutes because `sentence-transformers` includes PyTorch. The embedding model downloads automatically on first run, and no account is needed.
 
-**5. Run the scripts** (from the `notebooks/` folder)
+### 4. Access the Dataset
+1. Go to [NYC Open Data: Jobs NYC Postings](https://data.cityofnewyork.us/d/kpav-sd4t).
+2. Click **Export** → **CSV**.
+3. Create a `data/` folder in the project root.
+4. Save the file as `data/Jobs_NYC_Postings_20260608.csv`.
+
+### 5. Run the Scripts
+Run these from the `notebooks/` folder, in this order:
 ```bash
-python data_cleaning.py   # clean descriptions
-python embedding.py       # generate embeddings
-python UMAP.py            # first run caches UMAP coordinates; Ctrl+C once it starts the server
-python edges.py           # build career-level connections
-python UMAP.py            # launch the app at http://127.0.0.1:8050
+cd notebooks
+python data_cleaning.py
+python embedding.py
+python UMAP.py
+python edges.py
+python UMAP.py
+```
+
+- `data_cleaning.py` cleans the job descriptions.
+- `embedding.py` generates the embeddings.
+- The first `UMAP.py` run computes and caches the UMAP coordinates. Press `Ctrl+C` once it starts the server.
+- `edges.py` builds the career-level connections.
+- The second `UMAP.py` run launches the app at http://127.0.0.1:8050.
 
 ---
 
-## 🏗️ **Project Overview**
+ ## 🏗️ **Project Overview**
 
 This project is an AI Studio challenge project in partnership with **Candogram** and Break Through Tech.
 
